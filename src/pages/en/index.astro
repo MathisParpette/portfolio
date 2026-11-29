@@ -11,11 +11,15 @@ const backendSkills = ["PHP", "Python", "Node.js", "Symfony", "REST API", "Expre
 const toolsSkills = ["Office Suite", "JetBrains", "Visual Studio Code", "Git", "GitHub", "GitLab", "Docker"];
 
 const experiences = [
-    { date: "Sept 2025 - Present", title: "2nd Year Computer Science Degree (BUT)", location: "IUT Reims", description: "DATA Track", emoji: "👨‍💻" },
-    { date: "Aug 2025", title: "Grape Harvester", location: "Laurent Fossé, Nogent l’Abesse", emoji: "🍾" },
-    { date: "July 2025", title: "Silo Operator", location: "Cérésia, Pomacle", emoji: "🌾" },
-    { date: "Sept 2024 - June 2025", title: "1st Year Computer Science Degree (BUT)", location: "IUT Reims", emoji: "👨‍💻" },
     { date: "Sept 2023 - June 2024", title: "Technological High School Diploma", location: "Lycée Saint Jean Baptiste de la Salle", description: "Information Systems and Digital Technology Track", emoji: "🎓" },
+    { date: "Sept 2024 - June 2025", title: "1st Year Computer Science Degree (BUT)", location: "IUT Reims", emoji: "👨‍💻" },
+    { date: "July 2025", title: "Silo Operator", location: "Cérèsia, Pomacle", emoji: "🌾" },
+    { date: "Aug 2025", title: "Grape Harvester", location: "Laurent Fossé, Nogent l’Abesse", emoji: "🍾" },
+    { date: "Sept 2025 - June 2026", title: "2nd Year Computer Science Degree (BUT)", location: "IUT Reims", description: "DATA Track", emoji: "👨‍💻" },
+    { date: "April - May 2026", title: "Data / BI Internship", location: "Cérèsia, Reims", description: "Power BI dashboard for monitoring data flows and data warehouse loading", emoji: "📊" },
+    { date: "June - July 2026", title: "Silo Operator", location: "Cérèsia, Pomacle", emoji: "🌾" },
+    { date: "Aug 2026", title: "Grape Harvester", location: "Laurent Fossé, Nogent l’Abesse", emoji: "🍾" },
+    { date: "Sept 2026 - Present", title: "3rd Year Computer Science Degree (BUT)", location: "IUT Reims", description: "DATA Track", emoji: "👨‍💻" },
 ];
 
 const projects = [
@@ -82,14 +86,25 @@ const projects = [
                 <span class="nav-text">Links</span>
             </a>
 
-            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
-                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M22 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
-                </svg>
-                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-                </svg>
-            </button>
+            <div class="nav-actions">
+                <a href="/fr/" class="lang-switch" hreflang="fr" lang="fr" aria-label="Passer en français" title="Passer en français">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M2 12h20"></path>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span>FR</span>
+                </a>
+
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M22 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+            </div>
         </nav>
     </header>
 
@@ -174,6 +189,12 @@ const projects = [
     </main>
 
     <script is:inline>
+        // Start the experience timeline on the most recent entry (far right)
+        const experienceList = document.querySelector('.experience-list');
+        if (experienceList) {
+            experienceList.scrollTo({ left: experienceList.scrollWidth, behavior: 'instant' });
+        }
+
         const themeBtn = document.getElementById('theme-toggle');
 
         if (themeBtn) {

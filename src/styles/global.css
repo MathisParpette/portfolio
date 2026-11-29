@@ -150,10 +150,38 @@ h2 {
     display: inline;
 }
 
-/* Theme Button */
-.theme-toggle {
+/* Right-side actions (language + theme) */
+.nav-actions {
     position: absolute;
     right: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* Language Switch */
+.nav-links a.lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 40px;
+    padding: 0 0.6rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-links a.lang-switch:hover {
+    background-color: var(--badge-bg);
+    color: var(--text-primary);
+}
+
+.lang-switch svg {
+    flex-shrink: 0;
+}
+
+/* Theme Button */
+.theme-toggle {
     background: transparent;
     border: none;
     cursor: pointer;
@@ -548,11 +576,18 @@ footer {
         left: 0; }
 
     .theme-toggle {
-        position: absolute;
-        right: 0;
         margin: 0;
         width: 30px;
         height: 30px;
+    }
+
+    .nav-links a.lang-switch {
+        height: 30px;
+        padding: 0 0.3rem;
+    }
+
+    .lang-switch svg {
+        display: none;
     }
 
     .nav-links a {
