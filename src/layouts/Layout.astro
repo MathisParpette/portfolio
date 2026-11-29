@@ -1,17 +1,34 @@
 ---
 import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	lang?: 'fr' | 'en';
+	description?: string;
+}
+
+const descriptions = {
+	fr: "Portfolio de Mathis Parpette, étudiant en BUT Informatique. Découvrez mes projets en développement et data engineering.",
+	en: "Portfolio of Mathis Parpette, Computer Science student. Discover my projects in development and data engineering.",
+};
+
+const {
+	title = 'Mathis Parpette | Portfolio',
+	lang = 'fr',
+	description = descriptions[lang],
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
 <head>
 	<meta charset="UTF-8" />
-	<meta name="description" content="Portfolio de Mathis Parpette, étudiant en BUT Informatique. Découvrez mes projets en développement et data engineering." />
+	<meta name="description" content={description} />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<meta name="generator" content={Astro.generator} />
 
-	<title>Mathis Parpette | Portfolio</title>
+	<title>{title}</title>
 
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
